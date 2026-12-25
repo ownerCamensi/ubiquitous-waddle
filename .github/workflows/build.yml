@@ -13,7 +13,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Create default icon
-        run: convert -size 512x512 xc:dodgerblue icon.png
+        run: |
+          python3 -c "import zlib, struct; w=h=512; raw=b''.join(b'\x00'+b'\x1e\x90\xff'*w for _ in range(h)); chk=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff); open('icon.png','wb').write(b'\x89PNG\r\n\x1a\n'+chk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chk(b'IDAT',zlib.compress(raw))+chk(b'IEND',b''))"
 
       - name: Build Android APK
         uses: love-actions/love-actions-android@v2
