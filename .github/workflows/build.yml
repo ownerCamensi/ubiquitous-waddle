@@ -12,22 +12,19 @@ jobs:
       - name: Checkout game files
         uses: actions/checkout@v4
 
-      - name: Package .love file
-        run: zip -9 -r game.love . -x "*.git*" ".github/*"
-
       - name: Build Android APK
         id: build-love
         uses: love-actions/love-actions-android@v2
         with:
-          app-name: "Obiquitos-waddle-rts"
+          app-name: "My LAN RTS"
           bundle-id: "com.mygame.lanrts"
-          product-name: "Obiquitos-rts"
+          product-name: "my-lan-rts"
           love-ref: "11.5"
-          love-package: "./game.love"
+          love-package: "./pangalan_ng_file_mo.love"
           output-folder: "./dist"
 
       - name: Upload APK for Download
         uses: actions/upload-artifact@v4
         with:
-          name: Obiqutos-rts-apk
+          name: my-lan-rts-apk
           path: ./dist/*.apk
