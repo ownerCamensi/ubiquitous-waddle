@@ -1,0 +1,33 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout game files
+        uses: actions/checkout@v4
+
+      - name: Package .love file
+        run: zip -9 -r game.love . -x "*.git*" ".github/*"
+
+      - name: Build Android APK
+        id: build-love
+        uses: love-actions/love-actions-android@v2
+        with:
+          app-name: "Obiquitos-waddle-rts"
+          bundle-id: "com.mygame.lanrts"
+          product-name: "Obiquitos-rts"
+          love-ref: "11.5"
+          love-package: "./game.love"
+          output-folder: "./dist"
+
+      - name: Upload APK for Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Obiqutos-rts-apk
+          path: ./dist/*.apk
