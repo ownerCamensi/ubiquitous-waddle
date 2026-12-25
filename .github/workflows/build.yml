@@ -20,7 +20,7 @@ jobs:
           bundle-id: "com.mygame.lanrts"
           product-name: "my-lan-rts"
           love-ref: "11.5"
-          love-package: "./pangalan_ng_file_mo.love"
+          love-package: "./SmartTactics_v6_2_Overwatch_HouseCombat.love"
           output-folder: "./dist"
 
       - name: Upload APK for Download
