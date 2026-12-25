@@ -12,19 +12,25 @@ jobs:
       - name: Checkout game files
         uses: actions/checkout@v4
 
+      - name: Create default icon
+        run: convert -size 512x512 xc:dodgerblue icon.png
+
       - name: Build Android APK
-        id: build-love
         uses: love-actions/love-actions-android@v2
         with:
-          app-name: "My LAN RTS"
-          bundle-id: "com.mygame.lanrts"
-          product-name: "my-lan-rts"
+          app-name: "Obiquitos RTS"
+          bundle-id: "com.obiquitos.rts"
+          product-name: "Obiquitos-rts"
           love-ref: "11.5"
-          love-package: "./SmartTactics_v6_2_Overwatch_HouseCombat.love"
-          output-folder: "./dist"
+          love-package: "SmartTactics_v6_2_Overwatch_HouseCombat.love"
+          icon: "icon.png"
+          output-folder: "dist"
+
+      - name: Rename APK to Obiquitos-rts.apk
+        run: mv dist/*.apk dist/Obiquitos-rts.apk
 
       - name: Upload APK for Download
         uses: actions/upload-artifact@v4
         with:
-          name: my-lan-rts-apk
-          path: ./dist/*.apk
+          name: Obiquitos-rts
+          path: dist/Obiquitos-rts.apk
